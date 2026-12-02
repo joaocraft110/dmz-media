@@ -662,8 +662,18 @@ const ui = {
 // ---------- abrir / fechar ----------
 let game = null, loading = null, isOpen = false, muted = false;
 const loadingCard = $('.js-loading', root), errorCard = $('.js-error', root), endCard = $('.js-end', root);
+// iPhone: com a chave do silencioso ligada o Safari cala o som de jogo (WebAudio) — pede a sessão de "tocar mídia"
+const SILENT_WAV = 'data:audio/wav;base64,UklGRkQDAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YSADAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==';
+let unmuted = false;
+function unmuteIOS() {
+  if (unmuted) return; unmuted = true;
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  // iOS antigo (e dentro do iframe do Wix, onde o audioSession pode não valer): <audio> mudo tocado no toque troca a sessão pra "playback"
+  try { const a = document.createElement('audio'); a.setAttribute('x-webkit-airplay', 'deny'); a.preload = 'auto'; a.src = SILENT_WAV; a.load(); const p = a.play(); p && p.catch(() => {}); } catch (e) {}
+}
 function primeAudio() {
-  try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; if (!window.__zkAudio) window.__zkAudio = new AC(); if (window.__zkAudio.state === 'suspended') window.__zkAudio.resume(); } catch (e) {}
+  unmuteIOS();
+  try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; if (!window.__zkAudio) window.__zkAudio = new AC(); if (window.__zkAudio.state !== 'running') window.__zkAudio.resume(); } catch (e) {}
 }
 async function open(e) {
   e && e.preventDefault();
