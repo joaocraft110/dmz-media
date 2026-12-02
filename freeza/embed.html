@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rede Warriors — Lute contra o Freeza</title>
+<!--
+  Página /freeza do Wix (redewarriors.online/freeza): cole este arquivo inteiro no elemento "Incorporar HTML".
+  Fonte em github.com/joaocraft110/dmz-media/freeza/embed.html. A luta 3D (motor + modelos + sons do DragonMineZ)
+  vem do jsDelivr e só baixa quando a pessoa clica em "Lutar".
+  Convite: o código "DMZ Pixels" do Wix responde DMZ_READY com DMZ_INVITE (mapa PAGINA); sem resposta fica o padrão abaixo.
+  Clique no Discord: dmzDiscordClick() avisa o Wix (DMZ_DISCORD_CLICK), que dispara Google/Meta/TikTok.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="https://static.wixstatic.com/media/cb7ea3_88eee691489842e9bf466e5c8e091975~mv2.png/v1/fill/w_64,h_64/cb7ea3_88eee691489842e9bf466e5c8e091975~mv2.png">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js"}}</script>
+
+<!-- Google Ads gtag (igual às outras páginas: o evento do clique; a conversão quem dispara é o DMZ Pixels do Wix) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-16705380323"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-16705380323');
+</script>
+
+<style>
+:root{
+  --ink:#0b0806; --cream:#f6efe2; --dim:rgba(246,239,226,.62); --ember:#ff6a1f; --ember-l:#ff8a3d; --ember-d:#e8391b;
+  --gold:#e8b45c; --blurple:#5865f2; --blurple-d:#4752c4; --line:rgba(255,255,255,.06);
+  --display:'Anton',Impact,sans-serif; --body:'Rubik',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--ink);color:var(--cream);font-family:var(--body);-webkit-font-smoothing:antialiased;overflow:hidden}
+body{line-height:1.5;position:relative}
+a{color:inherit;text-decoration:none}
+img,video{display:block;max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.display{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+.fire{background:linear-gradient(180deg,#ffb45e 0%,#ff6a1f 55%,#e03a16 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.notch{clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,22px 100%,0 calc(100% - 22px))}
+.notch-sm{clip-path:polygon(0 0,calc(100% - 12px) 0,100% 12px,100% 100%,12px 100%,0 calc(100% - 12px))}
+.notch-alt{clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.glow-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.glow-bg i{position:absolute;border-radius:50%}
+
+/* botões */
+.fight{display:inline-flex;filter:drop-shadow(0 6px 22px rgba(255,106,31,.45));cursor:pointer}
+.fight>span{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:.6rem;overflow:hidden;width:100%;
+  font-family:var(--display);text-transform:uppercase;letter-spacing:.03em;line-height:1;color:#1b0d00;
+  background:linear-gradient(180deg,#ffd34d 0%,#ff9a1f 52%,#ff6a1f 100%);
+  box-shadow:inset 0 -4px 0 rgba(120,40,0,.45),inset 0 2px 0 rgba(255,255,255,.45);
+  clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:transform .12s,filter .12s}
+.fight:hover>span{filter:brightness(1.08);transform:translateY(-1px)}
+.fight:active>span{transform:translateY(1px)}
+.fight svg{width:.95em;height:.95em;flex:none}
+.fight .t2{display:flex;flex-direction:column;align-items:flex-start;line-height:1}
+.fight small{margin-top:6px;font-family:var(--body);font-weight:700;font-size:11px;letter-spacing:.13em;color:rgba(27,13,0,.7)}
+.f-sm>span{height:40px;padding:0 16px;font-size:15px}
+.f-md>span{height:56px;padding:0 28px;font-size:20px}
+.f-lg>span{height:72px;padding:0 38px;font-size:26px}
+.shine>span::after{content:"";position:absolute;inset:-20% auto -20% -40%;width:30%;transform:skewX(-20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,55%{left:-40%}100%{left:130%}}
+.disc{display:inline-flex;align-items:center;justify-content:center;gap:12px;background:var(--blurple);color:#fff;font-family:var(--display);
+  text-transform:uppercase;letter-spacing:.03em;font-size:18px;padding:0 24px;transition:background .15s}
+.disc:hover{background:var(--blurple-d)}
+.disc svg{width:24px;height:24px;flex:none}
+.dot{position:relative;display:inline-flex;width:8px;height:8px;flex:none}
+.dot::before,.dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:#34d399}
+.dot::before{animation:ping 1.2s cubic-bezier(0,0,.2,1) infinite;opacity:.7}
+@keyframes ping{75%,100%{transform:scale(2.2);opacity:0}}
+
+/* topo */
+header{border-bottom:1px solid var(--line);background:rgba(11,8,6,.8)}
+header .wrap{display:flex;align-items:center;gap:16px;height:72px}
+header .logo{width:48px;height:48px;border-radius:10px}
+.pill{display:none;align-items:center;gap:8px;border:1px solid rgba(52,211,153,.25);background:rgba(52,211,153,.1);color:#a7f3d0;
+  border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600}
+.pill.on{display:inline-flex}
+header .right{margin-left:auto;display:flex;align-items:center;gap:10px}
+header .disc{height:40px;font-family:var(--body);font-weight:600;text-transform:none;font-size:14px;padding:0 14px}
+
+/* hero */
+.hero{position:relative;padding:56px 0 88px}
+.hero-grid{display:grid;grid-template-columns:1fr 1.08fr;grid-template-areas:"title card" "body card";column-gap:56px;align-items:start}
+.kicker{display:inline-flex;border:1px solid rgba(255,106,31,.3);background:rgba(255,106,31,.1);color:var(--ember-l);border-radius:999px;
+  padding:4px 12px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+h1{margin-top:20px;font-size:clamp(48px,7vw,96px);line-height:.86;text-shadow:0 4px 10px rgba(0,0,0,.6)}
+.slash{margin-top:16px;height:7px;width:min(340px,72%);transform:skewX(-20deg);background:linear-gradient(90deg,var(--ember-d),#ff4d1c,transparent)}
+.hero .sub{max-width:560px;font-size:18px;line-height:1.6;color:rgba(246,239,226,.7)}
+.hero .ctas{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero .ctas .disc{height:72px}
+.live{margin-top:24px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--dim)}
+.live b{color:var(--cream)}
+.card{grid-area:card;align-self:center;display:block;cursor:pointer}
+.card .frame{padding:1px;background:linear-gradient(135deg,rgba(255,106,31,.7),rgba(255,106,31,.25),rgba(88,101,242,.5))}
+.card .scr{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0d1a14}
+.card .scr img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.card:hover .scr img{transform:scale(1.04)}
+.vign{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.45))}
+.minis{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;padding:18px 20px}
+.mini{width:38%}
+.mini.r{text-align:right}
+.mini div{font-family:var(--display);font-size:14px;letter-spacing:.12em;color:#fff;text-shadow:0 2px 0 #000}
+.mini p{margin-top:4px;height:12px;overflow:hidden;border:1px solid #6c8aa3;background:#0b1620cc;transform:skewX(-24deg)}
+.mini.r p{transform:skewX(24deg)}
+.mini p i{display:block;height:100%}
+.play{position:absolute;inset:0;display:grid;place-items:center}
+.play span{position:relative;display:grid;place-items:center;width:96px;height:96px;border-radius:50%;color:#1b0d00;
+  background:linear-gradient(180deg,#ffd34d,#ff6a1f);box-shadow:0 0 44px rgba(255,122,26,.75);transition:transform .2s}
+.card:hover .play span{transform:scale(1.1)}
+.play span::before{content:"";position:absolute;inset:-10px;border-radius:50%;border:2px solid rgba(255,211,77,.7);animation:ring 1.6s ease-out infinite}
+@keyframes ring{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.play svg{width:44px;height:44px;margin-left:4px}
+.bottom{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:40px 20px 16px;
+  background:linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,.4),transparent)}
+.badge{background:var(--ember);color:#1b0d00;font-family:var(--display);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:4px 8px;border-radius:2px}
+.go{display:flex;align-items:center;gap:6px;font-family:var(--display);font-size:18px;text-transform:uppercase;color:#fff}
+.go svg{width:20px;height:20px}
+
+/* passo a passo */
+.steps{border-top:1px solid var(--line);padding:56px 0}
+.steps h2{text-align:center;font-size:30px;letter-spacing:.03em}
+.steps ol{list-style:none;margin-top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{padding:1px;background:rgba(255,106,31,.15)}
+.step>div{height:100%;display:flex;align-items:center;gap:16px;padding:20px;background:linear-gradient(90deg,#1b1310,#120d0b)}
+.step .n{font-family:var(--display);font-size:38px;line-height:1;color:var(--ember)}
+.step h3{font-family:var(--display);font-weight:400;font-size:20px;text-transform:uppercase;line-height:1.1}
+.step p{margin-top:4px;font-size:13px;line-height:1.35;color:var(--dim)}
+.step .mid{flex:1;min-width:0}
+.circ{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;flex:none;transition:transform .15s}
+.circ:hover{transform:scale(1.1)}
+.circ svg{width:20px;height:20px}
+.circ.f{background:linear-gradient(180deg,#ffd34d,#ff6a1f);color:#1b0d00;box-shadow:0 0 20px rgba(255,122,26,.5)}
+.circ.f svg{margin-left:2px}
+.circ.d{background:var(--blurple);color:#fff}
+
+/* seções numeradas */
+.sec{position:relative;overflow:hidden;border-top:1px solid var(--line);padding:88px 0}
+.bgword{position:absolute;left:50%;top:8px;transform:translateX(-50%);white-space:nowrap;pointer-events:none;user-select:none;
+  font-family:var(--display);font-size:210px;line-height:1;text-transform:uppercase;color:rgba(255,255,255,.035)}
+.num{position:relative;font-family:var(--display);font-size:14px;letter-spacing:.3em;color:var(--ember)}
+.num span{color:rgba(246,239,226,.25)}
+.sec h2{position:relative;margin-top:8px;font-size:clamp(40px,6.4vw,70px);line-height:.9;text-shadow:0 3px 8px rgba(0,0,0,.55)}
+.sec .desc{position:relative;margin-top:12px;max-width:600px;font-size:16px;line-height:1.6;color:var(--dim)}
+.sec .body{position:relative;margin-top:48px}
+.sec .cta{position:relative;margin-top:48px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.sec .cta small{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(246,239,226,.4)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.box{padding:1px;background:rgba(255,106,31,.2)}
+.box>div{height:100%;padding:10px;background:linear-gradient(135deg,#1a1210,#100c0a)}
+.box .media{position:relative;aspect-ratio:1/1;overflow:hidden;background:#100c0a}
+.box .media video{width:100%;height:100%;object-fit:cover}
+.box h3{margin:16px 12px 0;font-family:var(--display);font-weight:400;font-size:26px;line-height:1;text-transform:uppercase}
+.box p{margin:8px 12px 12px;font-size:14px;line-height:1.55;color:var(--dim)}
+.box p b,.list p b{color:var(--cream);font-weight:600}
+.two{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.two .media{aspect-ratio:16/9}
+.tag{position:absolute;right:20px;top:20px;padding:6px 12px;font-family:var(--display);font-size:12px;letter-spacing:.1em;text-transform:uppercase;
+  color:#fff;background:linear-gradient(90deg,var(--ember-d),var(--ember));box-shadow:0 8px 20px rgba(0,0,0,.4)}
+.list{list-style:none;display:flex;flex-direction:column;gap:12px}
+.list li{padding:1px;background:rgba(255,106,31,.15)}
+.list li>div{display:flex;align-items:center;gap:20px;padding:20px;background:linear-gradient(90deg,#1b1310,#120d0b)}
+.list .n{font-family:var(--display);font-size:28px;line-height:1;color:var(--ember)}
+.list p{font-size:15px;line-height:1.45;color:rgba(246,239,226,.72)}
+
+/* números */
+.stats{border-top:1px solid var(--line);padding:56px 0}
+.stats .frame{max-width:960px;margin:0 auto;padding:1px;background:linear-gradient(90deg,rgba(255,106,31,.3),rgba(255,255,255,.1),rgba(88,101,242,.3))}
+.stats .in{display:grid;grid-template-columns:repeat(3,1fr);background:linear-gradient(135deg,#1a1210,#120d0b)}
+.stat{display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 16px}
+.stat+.stat{border-left:1px solid rgba(255,255,255,.05)}
+.stat .v{font-family:var(--display);font-size:54px;line-height:1}
+.stat .l{margin-top:8px;display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(246,239,226,.55)}
+
+/* final */
+.final{padding:72px 0 96px}
+.final .frame{max-width:1040px;margin:0 auto;padding:1px;background:linear-gradient(135deg,rgba(255,106,31,.6),rgba(255,255,255,.1),rgba(88,101,242,.45))}
+.final .in{display:grid;grid-template-columns:1.05fr .95fr;align-items:stretch;background:linear-gradient(135deg,#2b1710,#1b1420,#241c3d)}
+.final .txt{padding:56px 48px}
+.final h2{font-size:clamp(44px,7vw,74px);line-height:.9;text-shadow:0 4px 10px rgba(0,0,0,.55)}
+.final p{margin-top:16px;max-width:440px;font-size:16px;line-height:1.6;color:rgba(246,239,226,.72)}
+.final .ctas{margin-top:32px;display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.final .ctas .disc{height:64px}
+.final .art{position:relative;min-height:420px;display:block;cursor:pointer;overflow:hidden}
+.final .art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.final .art:hover img{transform:scale(1.04)}
+.final .art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1b1420,transparent 45%)}
+footer{border-top:1px solid var(--line);padding:40px 0;text-align:center;font-size:12px;color:rgba(246,239,226,.35)}
+footer img{width:64px;height:64px;border-radius:12px;margin:0 auto 10px}
+
+/* ---------- celular ---------- */
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  header .wrap{height:64px}
+  header .logo{width:40px;height:40px}
+  header .disc span{display:none}
+  .hero{padding:32px 0 56px}
+  .hero-grid{grid-template-columns:1fr;grid-template-areas:"title" "card" "body";row-gap:28px}
+  .hero .sub{font-size:16px}
+  .hero .ctas{flex-direction:column;align-items:stretch}
+  .hero .ctas .fight,.hero .ctas .disc{width:100%}
+  .hero .ctas .disc{height:56px}
+  .f-lg>span{height:64px;font-size:22px;padding:0 24px}
+  .play span{width:80px;height:80px}
+  .play svg{width:36px;height:36px}
+  .minis{padding:12px}
+  .mini div{font-size:11px}
+  .mini p{height:8px}
+  .bottom{padding:32px 12px 12px}
+  .go{font-size:14px}
+  .steps ol{grid-template-columns:1fr}
+  .sec{padding:56px 0}
+  .bgword{font-size:26vw}
+  .grid3{grid-template-columns:1fr}
+  .box .media{aspect-ratio:4/3}
+  .two{grid-template-columns:1fr;gap:28px}
+  .sec .cta .fight{width:100%;max-width:400px}
+  .stats .in{grid-template-columns:1fr}
+  .stat+.stat{border-left:0;border-top:1px solid rgba(255,255,255,.05)}
+  .final .in{grid-template-columns:1fr}
+  .final .txt{padding:36px 24px}
+  .final .ctas{align-items:stretch}
+  .final .ctas .disc{height:56px}
+  .final .art{min-height:0;aspect-ratio:16/10}
+  .final .art::after{background:linear-gradient(0deg,#1b1420,transparent 45%)}
+}
+
+/* ================= LUTA (overlay) ================= */
+.zkf{position:absolute;left:0;top:0;width:100%;height:100vh;z-index:80;background:#000;color:#fff;touch-action:none;user-select:none;
+  -webkit-user-select:none;overflow:hidden;font-family:var(--body);-webkit-tap-highlight-color:transparent}
+.zkf[hidden]{display:none}
+.zkf:fullscreen{width:100%;height:100%}
+.zkf-stage{position:absolute;inset:0}
+.zkf-stage canvas{display:block}
+.zd{font-family:var(--display);font-weight:400;letter-spacing:.04em}
+.zkf-hud{position:absolute;top:10px;width:min(40%,430px);pointer-events:none;text-shadow:0 2px 0 #000}
+.zkf-hud-p{left:12px}.zkf-hud-e{right:12px;text-align:right}
+.zkf-nm{font-size:clamp(14px,2vw,21px);letter-spacing:.08em;margin:0 6px 3px}
+.zkf-bar{position:relative;height:clamp(12px,1.8vw,18px);transform:skewX(-24deg);background:#0b1620cc;border:2px solid #0a0f14;outline:2px solid #6c8aa3;outline-offset:-1px;overflow:hidden}
+.zkf-hud-e .zkf-bar{transform:skewX(24deg)}
+.zkf-bar i{position:absolute;inset:0;transform-origin:left;transition:transform .12s linear}
+.zkf-hud-e .zkf-bar i{transform-origin:right}
+.zkf-bar .hp{background:linear-gradient(180deg,#8dff7a,#2fbf3a 55%,#1d8a28)}
+.zkf-bar .hp.mid{background:linear-gradient(180deg,#ffe07a,#ff9f1a 55%,#c96a00)}
+.zkf-bar .hp.low{background:linear-gradient(180deg,#ff8a8a,#e8283a 55%,#a10f1f)}
+.zkf-bar .lag{background:#fff6;transition:transform .6s ease .25s}
+.zkf-ki{display:flex;gap:3px;margin:5px 10px 0 4px;transform:skewX(-24deg)}
+.zkf-ki b{flex:1;height:clamp(7px,1vw,10px);background:#0b1620cc;border:1px solid #6c8aa3}
+.zkf-ki b.f{background:linear-gradient(180deg,#bff0ff,#36b6ff);border-color:#9fe3ff;box-shadow:0 0 6px #36b6ff}
+.zkf-ki b.f.ssj{background:linear-gradient(180deg,#fff6b0,#ffc61a);border-color:#ffe37a;box-shadow:0 0 6px #ffc61a}
+.zkf-combo{position:absolute;right:max(16px,4vw);top:30%;font-size:clamp(30px,6vw,64px);color:#ffd34d;text-shadow:0 3px 0 #7a2e00,0 0 18px #ff7a1a;opacity:0;transition:opacity .2s;pointer-events:none;text-align:right;line-height:.9}
+.zkf-combo small{display:block;font-size:.38em;color:#fff;text-shadow:0 2px 0 #000}
+.zkf-banner{position:absolute;left:0;right:0;top:32%;text-align:center;pointer-events:none;opacity:0}
+.zkf-banner .t{font-size:clamp(46px,10vw,124px);line-height:1;color:#fff;text-shadow:0 5px 0 #6b2a00,0 0 30px #ff7a1a;letter-spacing:.05em}
+.zkf-banner .s{font-size:clamp(14px,2.2vw,22px);opacity:.9;letter-spacing:.2em;margin-top:6px}
+.zkf-banner.show{animation:zban var(--d,1.6s) ease forwards}
+@keyframes zban{0%{opacity:0;transform:scale(1.6)}12%{opacity:1;transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.96)}}
+.zkf-prompt{position:absolute;left:50%;transform:translateX(-50%);bottom:19%;width:max-content;max-width:92%;text-align:center;font-size:clamp(16px,2.6vw,26px);
+  padding:8px 18px;border-radius:10px;background:#000a;pointer-events:none;opacity:0;transition:opacity .25s}
+.zkf-prompt.on{opacity:1}
+.zkf-prompt.gold{color:#ffe36b;box-shadow:0 0 24px #ffc61a88;animation:zpulse 1s infinite}
+@keyframes zpulse{50%{transform:translateX(-50%) scale(1.06)}}
+.zkf.touchy .zkf-prompt{bottom:270px}
+.zkf-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.zkf-dmg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.zkf-dn{position:absolute;font-family:var(--display);font-size:clamp(18px,2.6vw,28px);color:#fff;text-shadow:0 2px 0 #000,0 0 8px #000;animation:zdn .8s ease-out forwards;transform:translate(-50%,-50%)}
+.zkf-dn.p{color:#ffe36b}.zkf-dn.big{font-size:clamp(26px,4vw,44px);color:#ff9a1a}.zkf-dn.e{color:#ff6b9a}
+@keyframes zdn{0%{opacity:0;margin-top:0;transform:translate(-50%,-50%) scale(1.6)}15%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;margin-top:-60px}}
+.zkf-stick{position:absolute;left:18px;bottom:22px;width:132px;height:132px;border-radius:50%;background:radial-gradient(circle,#ffffff14,#ffffff08 70%);border:2px solid #ffffff33}
+.zkf-knob{position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;background:#ffffff55;border:2px solid #fff9}
+.zkf-btn{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;text-shadow:0 2px 0 #000;border:3px solid #ffffffaa;line-height:1;letter-spacing:.04em}
+.zkf-btn.down{transform:scale(.92);filter:brightness(1.3)}
+.zkf:not(.touchy) .zkf-btn,.zkf:not(.touchy) .zkf-stick{cursor:pointer}
+.zkf-btn[data-b="punch"]{right:18px;bottom:26px;width:88px;height:88px;font-size:17px;background:radial-gradient(circle at 40% 35%,#ff9b52,#d6400f)}
+.zkf-btn[data-b="ki"]{right:118px;bottom:18px;width:70px;height:70px;font-size:16px;background:radial-gradient(circle at 40% 35%,#7fd0ff,#1677d6)}
+.zkf-btn[data-b="dodge"]{right:26px;bottom:126px;width:64px;height:64px;font-size:13px;background:radial-gradient(circle at 40% 35%,#cfcfcf,#5a5a6a)}
+.zkf-btn[data-b="special"]{right:106px;bottom:106px;width:66px;height:66px;font-size:12px;background:radial-gradient(circle at 40% 35%,#9ff,#0aa0c8)}
+.zkf-btn[data-b="special"].off{filter:grayscale(1) brightness(.6)}
+.zkf-btn[data-b="special"].glow:not(.off){animation:zglowb .8s infinite}
+@keyframes zglowb{50%{box-shadow:0 0 28px #7ff,0 0 56px #0cf}}
+.zkf-btn[data-b="transform"]{right:28px;bottom:204px;width:74px;height:74px;font-size:12px;background:radial-gradient(circle at 40% 35%,#fff3a0,#ffb300);color:#4a2500;text-shadow:none;display:none;animation:zglow .9s infinite}
+.zkf-btn[data-b="transform"].on{display:flex}
+@keyframes zglow{50%{box-shadow:0 0 30px #ffd34d,0 0 60px #ffb300}}
+.zkf .nope{animation:zshake .25s}
+@keyframes zshake{25%{translate:-5px 0}75%{translate:5px 0}}
+.zkf-key{display:none;position:absolute;top:-7px;right:-7px;min-width:24px;height:24px;padding:0 6px;border-radius:6px;background:#0b0806;border:2px solid #ffd34d;
+  color:#ffd34d;font-family:var(--display);font-size:13px;line-height:20px;letter-spacing:.05em;text-align:center;text-shadow:none;box-shadow:0 2px 0 #000;pointer-events:none}
+.zkf:not(.touchy) .zkf-key{display:block}
+.zkf-stick .zkf-key{top:-12px;right:auto;left:50%;transform:translateX(-50%)}
+.zkf-touch.hint .zkf-key{animation:zkey .9s ease-in-out 6}
+@keyframes zkey{50%{scale:1.25;box-shadow:0 0 14px #ffd34d}}
+.zkf-top{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;gap:8px;z-index:6}
+.zkf-top button{display:flex;align-items:center;justify-content:center;width:38px;height:34px;background:#0008;border:1px solid #fff4;color:#fff;border-radius:8px;cursor:pointer}
+.zkf-top svg{width:18px;height:18px}
+.zkf-card{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;
+  background:radial-gradient(ellipse at 50% 40%,#2b1406f2,#050403f7);z-index:5}
+.zkf-card[hidden]{display:none}
+.zkf-card h2{font-size:clamp(42px,9vw,100px);line-height:1;color:#ffd34d;text-shadow:0 5px 0 #6b2a00,0 0 30px #ff7a1a}
+.zkf-card h2.lose{color:#ff6b6b;text-shadow:0 5px 0 #4a0a0a}
+.zkf-card p{max-width:540px;font-size:clamp(14px,2.2vw,19px);line-height:1.5;opacity:.92;margin:14px 0 24px}
+.zkf-card p b{color:#ffb21a}
+.zkf-cta{display:inline-flex;align-items:center;gap:14px;background:#5865f2;color:#fff;padding:14px 26px;border-radius:12px;box-shadow:0 6px 0 #2c3399;text-align:left}
+.zkf-cta svg{width:30px;height:30px;flex:none}
+.zkf-cta b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(19px,3vw,26px);letter-spacing:.04em;line-height:1.1;text-transform:uppercase}
+.zkf-cta small{display:block;font-weight:700;font-size:11px;opacity:.85;letter-spacing:.06em;text-transform:uppercase}
+.zkf-again{margin-top:18px;background:none;border:2px solid #fff5;color:#fff;border-radius:10px;padding:10px 20px;font-size:17px;cursor:pointer}
+.zkf-pb{width:min(70%,360px);height:12px;border:2px solid #6c8aa3;transform:skewX(-24deg);margin-top:18px;background:#0b1620}
+.zkf-pb i{display:block;height:100%;width:0;background:linear-gradient(180deg,#bff0ff,#36b6ff);transition:width .15s}
+.zkf-tip{margin-top:14px;font-size:13px;opacity:.7}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <img class="logo" src="https://static.wixstatic.com/media/cb7ea3_3c4a6043acfb40239028a91e4051ae99~mv2.png/v1/fill/w_140,h_140,al_c,lg_1,q_90/logo.png" alt="Rede Warriors">
+    <span class="pill js-pill"><i class="dot"></i><span class="js-online">0</span>&nbsp;online</span>
+    <div class="right">
+      <a class="disc notch-alt" href="https://discord.gg/JT594uRE" target="_blank" rel="noopener" onclick="dmzDiscordClick('freeza-topo')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-discord"/></svg><span>Discord</span></a>
+      <a class="fight f-sm js-fight" href="#luta"><span><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-play"/></svg>Lutar contra o Freeza</span></a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="glow-bg"><i style="top:-160px;right:-15%;width:760px;height:760px;background:radial-gradient(circle,rgba(255,106,31,.17),transparent 65%)"></i></div>
+  <div class="wrap hero-grid">
+    <div style="grid-area:title">
+      <span class="kicker">Servidor de Dragon Ball no Minecraft</span>
+      <h1 class="display">Você consegue vencer o <span class="fire">Freeza</span>?</h1>
+      <div class="slash"></div>
+    </div>
+    <a class="card js-fight" href="#luta" aria-label="Lutar contra o Freeza">
+      <div class="frame notch"><div class="scr notch">
+        <img src="https://cdn.jsdelivr.net/gh/joaocraft110/dmz-media@freeza-1/freeza/img/fight-hero.webp" alt="" width="1600" height="900">
+        <div class="vign"></div>
+        <div class="minis">
+          <div class="mini"><div>GOKU</div><p><i style="width:82%;background:linear-gradient(180deg,#8dff7a,#2fbf3a,#1d8a28)"></i></p></div>
+          <div class="mini r"><div>FREEZA</div><p><i style="width:36%;margin-left:auto;background:linear-gradient(180deg,#ffe07a,#ff9f1a,#c96a00)"></i></p></div>
+        </div>
+        <div class="play"><span><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-play"/></svg></span></div>
+        <div class="bottom"><span class="badge">Demo jogável</span><span class="go">Jogar<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span></div>
+      </div></div>
+    </a>
+    <div style="grid-area:body;margin-top:28px">
+      <p class="sub">Jogue uma luta de verdade do <b>DragonMineZ</b> aqui mesmo no navegador — os mesmos modelos, golpes e transformações do servidor da Rede Warriors.</p>
+      <div class="ctas">
+        <a class="fight f-lg shine js-fight" href="#luta"><span><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-play"/></svg><span class="t2">Lutar contra o Freeza<small>Grátis · 1 minuto · sem baixar nada</small></span></span></a>
+        <a class="disc notch-alt" href="https://discord.gg/JT594uRE" target="_blank" rel="noopener" onclick="dmzDiscordClick('freeza-hero')"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-discord"/></svg>Entrar no Discord</a>
+      </div>
+      <p class="live js-live" style="display:none"><i class="dot"></i><span><b><span class="js-online">0</span> jogadores</b> no servidor agora</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="steps">
+  <div class="wrap">
+    <h2 class="display">Como começar a jogar</h2>
+    <ol>
+      <li class="step notch-sm"><div class="notch-sm"><span class="n">1</span><div class="mid"><h3>Lute contra o Freeza</h3><p>Sinta o combate aqui mesmo, no navegador.</p></div>
+        <a class="circ f js-fight" href="#luta" aria-label="Lutar contra o Freeza"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-play"/></svg></a></div></li>
+      <li class="step notch-sm"><div class="notch-sm"><span class="n">2</span><div class="mid"><h3>Entre no Discord</h3><p>A gente te ensina a instalar, passo a passo.</p></div>
+        <a class="circ d" href="https://discord.gg/JT594uRE" target="_blank" rel="noopener" onclick="dmzDiscordClick('freeza-passos')" aria-label="Entrar no Discord"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-discord"/></svg></a></div></li>
+      <li class="step notch-sm"><div class="notch-sm"><span class="n">3</span><div class="mid"><h3>Jogue na Rede Warriors</h3><p>Viva a história de Dragon Ball com milhares de jogadores.</p></div></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec">
+  <span class="bgword">Combate</span>
+  <div class="wrap">
+    <p class="num">01 <span>/ 03</span></p>
+    <h2 class="display">Lute do <span class="fire">seu jeito</span></h2>
+    <p class="desc">Ataque físico e ataque de Ki viraram sistemas separados, cada um com seu jeito de jogar.</p>
+    <div class="body grid3">
+      <div class="box notch"><div class="notch"><div class="media"><video class="js-lazy" muted loop playsinline preload="none" poster="https://cdn.jsdelivr.net/gh/joaocraft110/dmz-media@v1/melee-fighters-poster.jpg" data-src="https://cdn.jsdelivr.net/gh/joaocraft110/dmz-media@v1/melee-fighters.mp4"></video></div>
+        <h3><span class="fire">Corpo</span> a corpo</h3><p>Chegue perto e resolva no braço. <b>Força física pura</b>, cara a cara.</p></div></div>
+      <div class="box notch"><div class="notch"><div class="media"><video class="js-lazy" muted loop playsinline preload="none" poster="https://cdn.jsdelivr.net/gh/joaocraft110/dmz-media@v1/ki-blasters-poster.jpg" data-src="https://cdn.jsdelivr.net/gh/joaocraft110/dmz-media@v1/ki-blasters.mp4"></video></div>
+        <h3>Rajadas de <span class="fire">Ki</span></h3><p>Kamehameha, Genki Dama, Final Flash, Makankosappo e <b>dezenas de técnicas</b>.</p></div></div>
+      <div class="box notch"><div class="notch"><div class="media"><video class="js-lazy" muted loop playsinline preload="none" poster="https://cdn.jsdelivr.net/gh/joaocraft110/dmz-media@v1/physical-techniques-poster.jpg" data-src="https://cdn.jsdelivr.net/gh/joaocraft110/dmz-media@v1/physical-techniques.mp4"></video></div>
+        <h3><span class="fire">Técnicas</span> físicas</h3><p>Golpes de artes marciais do anime — <b>um estilo completamente diferente</b>.</p></div></div>
+    </div>
+    <div class="cta"><a class="fight f-md js-fight" href="#luta"><span><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-play"/></svg>Testar o combate agora</span></a><small>Grátis · no navegador · sem baixar nada</small></div>
+  </div>
+</section>
+
+<section class="sec">
+  <span class="bgword">História</span>
+  <div class="wrap">
+    <p class="num">02 <span>/ 03</span></p>
+    <h2 class="display">Viva a <span class="fire">história</span></h2>
+    <p class="desc">Conquiste transformações e viva Dragon Ball na pele — dessa vez, o protagonista é você.</p>
+    <div class="body two">
+      <div style="position:relative"><div class="box notch"><div class="notch"><div class="media"><video class="js-lazy" muted loop playsinline preload="none" poster="https://cdn.jsdelivr.net/gh/joaocraft110/dmz-media@v1/story-poster.jpg" data-src="https://cdn.jsdelivr.net/gh/joaocraft110/dmz-media@v1/story.mp4"></video></div></div></div>
+        <span class="tag">Saga história</span></div>
+      <ol class="list">
+        <li class="notch-sm"><div class="notch-sm"><span class="n">01</span><p><b>Cut scenes cinematográficas</b> e diálogos inspirados no anime.</p></div></li>
+        <li class="notch-sm"><div class="notch-sm"><span class="n">02</span><p>Enfrente <b>chefes lendários</b> com IA que revidam com ataques de Ki de verdade.</p></div></li>
+        <li class="notch-sm"><div class="notch-sm"><span class="n">03</span><p>Libere <b>as melhores transformações</b> a cada saga.</p></div></li>
+      </ol>
+    </div>
+    <div class="cta"><a class="fight f-md js-fight" href="#luta"><span><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-play"/></svg>Começar pelo Freeza</span></a><small>Grátis · no navegador · sem baixar nada</small></div>
+  </div>
+</section>
+
+<section class="sec">
+  <span class="bgword">Voo</span>
+  <div class="wrap">
+    <p class="num">03 <span>/ 03</span></p>
+    <h2 class="display">Parece um <span class="fire">jogo de Dragon Ball</span></h2>
+    <p class="desc">Voo, movimentação e combate refeitos do zero com o melhor que a tecnologia atual pode dar.</p>
+    <div class="body two">
+      <div class="box notch"><div class="notch"><div class="media"><video class="js-lazy" muted loop playsinline preload="none" poster="https://cdn.jsdelivr.net/gh/joaocraft110/dmz-media@v1/flying-poster.jpg" data-src="https://cdn.jsdelivr.net/gh/joaocraft110/dmz-media@v1/flying.mp4"></video></div></div></div>
+      <ol class="list">
+        <li class="notch-sm"><div class="notch-sm"><span class="n">01</span><p><b>Um universo só</b>: quem está online está no mesmo mundo que você.</p></div></li>
+        <li class="notch-sm"><div class="notch-sm"><span class="n">02</span><p><b>Não vai lagar</b>: os melhores mods de desempenho já feitos pro Minecraft.</p></div></li>
+        <li class="notch-sm"><div class="notch-sm"><span class="n">03</span><p><b>PC ou celular fraco?</b> Pode: tem configuração pronta pra máquina simples.</p></div></li>
+      </ol>
+    </div>
+    <div class="cta"><a class="fight f-md js-fight" href="#luta"><span><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-play"/></svg>Lutar contra o Freeza</span></a><small>Grátis · no navegador · sem baixar nada</small></div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap"><div class="frame notch"><div class="in notch">
+    <div class="stat js-livestat" style="display:none"><span class="v fire js-online">0</span><span class="l"><i class="dot"></i>jogando agora</span></div>
+    <div class="stat"><span class="v">150 mil+</span><span class="l">membros no Discord</span></div>
+    <div class="stat"><span class="v">500+</span><span class="l">jogadores por dia</span></div>
+  </div></div></div>
+</section>
+
+<section class="final">
+  <div class="wrap"><div class="frame notch"><div class="in notch">
+    <div class="txt">
+      <h2 class="display">O Freeza está <span class="fire">esperando</span>.</h2>
+      <p>Vença ele aqui e depois entre no Discord — a gente te coloca no servidor passo a passo.</p>
+      <div class="ctas">
+        <a class="fight f-lg shine js-fight" href="#luta"><span><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-play"/></svg><span class="t2">Lutar contra o Freeza<small>Grátis · 1 minuto · sem baixar nada</small></span></span></a>
+        <a class="disc notch-alt" href="https://discord.gg/JT594uRE" target="_blank" rel="noopener" onclick="dmzDiscordClick('freeza-final')"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-discord"/></svg>Entrar no Discord</a>
+      </div>
+    </div>
+    <a class="art js-fight" href="#luta" aria-label="Lutar contra o Freeza"><img src="https://cdn.jsdelivr.net/gh/joaocraft110/dmz-media@freeza-1/freeza/img/fight-frieza.webp" alt="" loading="lazy"></a>
+  </div></div></div>
+</section>
+
+<footer>
+  <img src="https://static.wixstatic.com/media/cb7ea3_3c4a6043acfb40239028a91e4051ae99~mv2.png/v1/fill/w_140,h_140,al_c,lg_1,q_90/logo.png" alt="Rede Warriors">
+  Rede Warriors · © 2026 Enix Studios Ltda
+</footer>
+
+<!-- overlay da luta -->
+<div class="zkf" id="zkf" hidden role="dialog" aria-label="Lutar contra o Freeza">
+  <div class="zkf-stage"></div>
+  <div class="zkf-hud zkf-hud-p zd"><div class="zkf-nm">GOKU</div><div class="zkf-bar"><i class="lag"></i><i class="hp"></i></div>
+    <div class="zkf-ki"><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
+  <div class="zkf-hud zkf-hud-e zd"><div class="zkf-nm">FREEZA</div><div class="zkf-bar"><i class="lag"></i><i class="hp"></i></div></div>
+  <div class="zkf-combo zd"></div>
+  <div class="zkf-banner zd"><div class="t"></div><div class="s"></div></div>
+  <div class="zkf-prompt zd"></div>
+  <div class="zkf-dmg"></div>
+  <div class="zkf-touch zd">
+    <div class="zkf-stick" title="andar (WASD)"><div class="zkf-knob"></div><kbd class="zkf-key">WASD</kbd></div>
+    <div class="zkf-btn" data-b="punch" title="soco (J)">SOCO<kbd class="zkf-key">J</kbd></div>
+    <div class="zkf-btn" data-b="ki" title="toque: ki · segure: carregar (K)">KI<kbd class="zkf-key">K</kbd></div>
+    <div class="zkf-btn" data-b="dodge" title="esquivar (ESPAÇO)">ESQUIVA<kbd class="zkf-key">ESPAÇO</kbd></div>
+    <div class="zkf-btn off" data-b="special" title="kamehameha (L)">KAME<br>HAME<br>HA<kbd class="zkf-key">L</kbd></div>
+    <div class="zkf-btn" data-b="transform" title="transformar (T)">SUPER<br>SAIYAJIN<kbd class="zkf-key">T</kbd></div>
+  </div>
+  <div class="zkf-top">
+    <button type="button" class="js-mute" aria-label="Ligar/desligar som"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor"/><path class="js-waves" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="js-x" d="m23 9-6 6M17 9l6 6" style="display:none"/></svg></button>
+    <button type="button" class="js-close" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="zkf-flash"></div>
+  <div class="zkf-card js-loading"><h2 class="zd" style="font-size:clamp(30px,6vw,58px)">Carregando a luta</h2><div class="zkf-pb"><i></i></div><div class="zkf-tip">Modelos e sons de verdade do DragonMineZ</div></div>
+  <div class="zkf-card js-error" hidden><h2 class="zd lose">Ops!</h2><p>Seu navegador não conseguiu abrir a luta em 3D. Tente outro navegador — ou entre direto no Discord.</p>
+    <a class="zkf-cta" href="https://discord.gg/JT594uRE" target="_blank" rel="noopener" onclick="dmzDiscordClick('freeza-luta-erro')"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-discord"/></svg><span><b>Entrar no Discord</b><small>A gente te ajuda a instalar</small></span></a></div>
+  <div class="zkf-card js-end" hidden><h2 class="zd js-end-t">VITÓRIA!</h2><p class="js-end-p"></p>
+    <a class="zkf-cta js-end-cta" href="https://discord.gg/JT594uRE" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><use href="#i-discord"/></svg><span><b>Entrar no Discord</b><small>A gente te ajuda a instalar</small></span></a>
+    <button type="button" class="zkf-again zd js-again">LUTAR DE NOVO</button></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.53.85l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></symbol>
+  <symbol id="i-discord" viewBox="0 0 24 24"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></symbol>
+</svg>
+
+<!-- ================== DMZ: rastreio do clique no Discord e convite (mesmo padrão das outras páginas) ================== -->
+<script>
+(function () {
+  window.dmzDiscordClick = function (where) {
+    try { window.parent.postMessage({ type: 'DMZ_DISCORD_CLICK', where: where || 'link' }, '*'); } catch (e) {}
+    try { if (window.top && window.top !== window.parent) window.top.postMessage({ type: 'DMZ_DISCORD_CLICK', where: where || 'link' }, '*'); } catch (e) {}
+    try { if (window.gtag) gtag('event', 'discord_click', { link_location: where || 'link' }); } catch (e) {}
+    return true;
+  };
+  var dmzGot = false;
+  window.addEventListener('message', function (e) {
+    if (!e.data || e.data.type !== 'DMZ_INVITE' || !/^[A-Za-z0-9_-]{3,32}$/.test(e.data.invite || '')) return;
+    dmzGot = true;
+    var u = 'https://discord.gg/' + e.data.invite;
+    var as = document.querySelectorAll('a[href*="discord.gg/"]');
+    for (var i = 0; i < as.length; i++) as[i].href = u;
+  });
+  var dmzTries = 0;
+  (function ping() {
+    if (dmzGot || dmzTries++ > 20) return;
+    try { window.parent.postMessage({ type: 'DMZ_READY' }, '*'); } catch (e) {}
+    setTimeout(ping, 700);
+  })();
+})();
+</script>
+
+<!-- ================== página: online ao vivo, vídeos preguiçosos ================== -->
+<script>
+(function () {
+  // jogadores online do servidor BR (jogar.redewarriors.com)
+  var playersOnline = null;
+  window.__online = function () { return playersOnline; };
+  fetch('https://api.mcsrvstat.us/3/jogar.redewarriors.com').then(function (r) { return r.json(); }).then(function (d) {
+    var n = d && d.online && d.players ? d.players.online : null;
+    if (typeof n !== 'number' || n <= 0) return;
+    playersOnline = n;
+    var t = n.toLocaleString('pt-BR');
+    document.querySelectorAll('.js-online').forEach(function (el) { el.textContent = t; });
+    document.querySelectorAll('.js-pill').forEach(function (el) { el.classList.add('on'); });
+    document.querySelectorAll('.js-live').forEach(function (el) { el.style.display = 'flex'; });
+    document.querySelectorAll('.js-livestat').forEach(function (el) { el.style.display = 'flex'; });
+  }).catch(function () {});
+  // vídeos só baixam perto da tela
+  var vids = document.querySelectorAll('video.js-lazy');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        else if (!v.paused) v.pause();
+      });
+    }, { rootMargin: '300px 0px' });
+    vids.forEach(function (v) { io.observe(v); });
+  }
+})();
+</script>
+
+<!-- ================== luta contra o Freeza ================== -->
+<script type="module">
+const ENGINE = 'https://cdn.jsdelivr.net/gh/joaocraft110/dmz-media@freeza-1/freeza/js/game.js';
+const $ = (s, r = document) => r.querySelector(s);
+const root = $('#zkf');
+const touch = matchMedia('(pointer: coarse)').matches;
+if (touch) root.classList.add('touchy');
+const TXT = {
+  namek: 'Planeta Namekusei', fight: 'LUTE!', ko: 'K.O.!', defeated: 'DERROTA', ssj: 'SUPER SAIYAJIN',
+  hintPunchTouch: 'Ande com o analógico e aperte SOCO!', hintPunchKeys: 'Chegue perto e dê SOCO (J ou clique)!',
+  hintKiTouch: 'Segure KI para carregar sua energia', hintKiKeys: 'Segure K para carregar sua energia',
+  finishTouch: 'ACABE COM ELE — toque em KAMEHAMEHA!', finishKeys: 'ACABE COM ELE — aperte L para o KAMEHAMEHA!',
+  ssjTouch: 'Seu poder está subindo! Toque em SUPER SAIYAJIN', ssjKeys: 'Seu poder está subindo! Aperte T para TRANSFORMAR',
+  ssjDone: 'Você é um SUPER SAIYAJIN!',
+};
+const NEED_KI = touch ? 'Precisa de 5 barras de ki — segure KI para carregar' : 'Precisa de 5 barras de ki — segure K para carregar';
+
+// ---------- onde a luta aparece ----------
+// O Wix mostra esta página num iframe da altura da página inteira: "fixed" aqui dentro não gruda na tela.
+// Celular: tela cheia. PC (ou sem tela cheia): o overlay cobre só o pedaço do iframe que está visível agora.
+let vis = { top: 0, height: innerHeight };
+const probe = document.createElement('div');
+probe.style.cssText = 'position:absolute;left:0;top:0;width:1px;height:100%;pointer-events:none';
+document.body.appendChild(probe);
+const visIO = new IntersectionObserver((es) => {
+  const r = es[es.length - 1].intersectionRect;
+  if (r.height > 0) { vis = { top: r.top + scrollY, height: r.height }; place(); }
+}, { threshold: Array.from({ length: 401 }, (_, i) => i / 400) });
+visIO.observe(probe);
+function place() {
+  if (root.hidden || document.fullscreenElement === root) return;
+  root.style.top = vis.top + 'px';
+  root.style.height = Math.max(320, Math.min(vis.height, innerHeight)) + 'px';
+  game && game.resize && game.resize();
+}
+
+// ---------- HUD que o motor chama ----------
+const kiCells = [...$('.zkf-ki', root).children];
+const hpP = $('.zkf-hud-p .hp', root), lagP = $('.zkf-hud-p .lag', root), hpE = $('.zkf-hud-e .hp', root), lagE = $('.zkf-hud-e .lag', root);
+const combo = $('.zkf-combo', root), banner = $('.zkf-banner', root), prompt = $('.zkf-prompt', root), dmg = $('.zkf-dmg', root);
+const pad = $('.zkf-touch', root), flash = $('.zkf-flash', root);
+const btn = (b) => $(`.zkf-btn[data-b="${b}"]`, root);
+let promptT, padT, result = null;
+const ui = {
+  stage: $('.zkf-stage', root), text: TXT,
+  reset() { ui.prompt(''); ui.setTransform(false); ui.finisher(false); combo.style.opacity = 0; dmg.innerHTML = ''; },
+  banner(t, s = '', dur = 1.6) { $('.t', banner).textContent = t; $('.s', banner).textContent = s; banner.classList.remove('show'); void banner.offsetWidth; banner.style.setProperty('--d', dur + 's'); banner.classList.add('show'); },
+  showControls() { pad.classList.remove('hint'); void pad.offsetWidth; pad.classList.add('hint'); clearTimeout(padT); padT = setTimeout(() => pad.classList.remove('hint'), 6000); },
+  hud(p, e, n, on) {
+    const fp = p.hp / p.maxHp, fe = e.hp / e.maxHp;
+    hpP.style.transform = lagP.style.transform = `scaleX(${fp})`; hpE.style.transform = lagE.style.transform = `scaleX(${fe})`;
+    hpP.className = 'hp' + (fp < 0.3 ? ' low' : fp < 0.6 ? ' mid' : ''); hpE.className = 'hp' + (fe < 0.3 ? ' low' : fe < 0.6 ? ' mid' : '');
+    const cells = Math.floor(p.ki / 10), ssj = p.form === 'ssj';
+    kiCells.forEach((c, i) => { c.className = i < cells ? 'f' + (ssj ? ' ssj' : '') : ''; });
+    btn('special').classList.toggle('off', p.ki < 50);
+    if (on && n >= 2) { combo.innerHTML = n + '<small>HITS</small>'; combo.style.opacity = 1; } else combo.style.opacity = 0;
+  },
+  dmg(pos, amount, byPlayer, heavy, camera) {
+    const v = pos.clone().project(camera); if (v.z > 1) return;
+    const el = document.createElement('div');
+    el.className = 'zkf-dn ' + (byPlayer ? (heavy ? 'big' : 'p') : 'e'); el.textContent = amount;
+    el.style.left = ((v.x + 1) / 2 * 100) + '%'; el.style.top = ((1 - v.y) / 2 * 100) + '%';
+    dmg.appendChild(el); setTimeout(() => el.remove(), 850);
+  },
+  prompt(t, cls = '', dur = 0) {
+    clearTimeout(promptT);
+    if (!t) { prompt.classList.remove('on'); return; }
+    prompt.textContent = t; prompt.className = 'zkf-prompt zd on ' + cls;
+    if (dur) promptT = setTimeout(() => prompt.classList.remove('on'), dur * 1000);
+  },
+  setTransform(on) { btn('transform').classList.toggle('on', on); },
+  finisher(on) { btn('special').classList.toggle('glow', on); },
+  nope(w) { const el = w === 'special' ? btn('special') : btn('ki'); el.classList.remove('nope'); void el.offsetWidth; el.classList.add('nope'); if (w === 'special') ui.prompt(NEED_KI, '', 1.6); },
+  flash(d = 0.4) { flash.style.transition = 'none'; flash.style.opacity = 0.85; void flash.offsetWidth; flash.style.transition = `opacity ${d}s ease`; flash.style.opacity = 0; },
+  end(win, secs) { showEnd(win, secs); },
+  bindTouch(inp, kiRelease) {
+    const stick = $('.zkf-stick', root), knob = $('.zkf-knob', root);
+    let sid = null, cx = 0, cy = 0;
+    const mv = (e) => { if (e.pointerId !== sid) return; let dx = e.clientX - cx, dy = e.clientY - cy; const L = Math.hypot(dx, dy), M = 50; if (L > M) { dx *= M / L; dy *= M / L; } knob.style.transform = `translate(${dx}px,${dy}px)`; inp.mx = dx / M; inp.mz = -dy / M; };
+    const up = (e) => { if (e.pointerId !== sid) return; sid = null; knob.style.transform = ''; inp.mx = 0; inp.mz = 0; };
+    stick.addEventListener('pointerdown', (e) => { sid = e.pointerId; const r = stick.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height / 2; stick.setPointerCapture(sid); mv(e); });
+    stick.addEventListener('pointermove', mv); stick.addEventListener('pointerup', up); stick.addEventListener('pointercancel', up);
+    const bind = (b, down, release) => { const el = btn(b); el.addEventListener('pointerdown', (e) => { e.preventDefault(); el.classList.add('down'); el.setPointerCapture(e.pointerId); down(); }); const u = () => { el.classList.remove('down'); release && release(); }; el.addEventListener('pointerup', u); el.addEventListener('pointercancel', u); };
+    bind('punch', () => { inp.punch = true; });
+    bind('ki', () => { inp.kiDown = true; inp.kiHeld = true; inp.kiT = 0; }, kiRelease);
+    bind('dodge', () => { inp.dodge = true; });
+    bind('special', () => { inp.special = true; });
+    bind('transform', () => { inp.transform = true; });
+  },
+};
+
+// ---------- abrir / fechar ----------
+let game = null, loading = null, isOpen = false, muted = false;
+const loadingCard = $('.js-loading', root), errorCard = $('.js-error', root), endCard = $('.js-end', root);
+function primeAudio() {
+  try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; if (!window.__zkAudio) window.__zkAudio = new AC(); if (window.__zkAudio.state === 'suspended') window.__zkAudio.resume(); } catch (e) {}
+}
+async function open(e) {
+  e && e.preventDefault();
+  primeAudio();
+  isOpen = true; root.hidden = false; endCard.hidden = true; result = null;
+  if (touch && root.requestFullscreen && document.fullscreenEnabled) {
+    try { root.requestFullscreen().then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (x) {} game && game.resize(); }).catch(() => {}); } catch (x) {}
+  }
+  visIO.unobserve(probe); visIO.observe(probe);
+  place();
+  if (!game) {
+    if (!loading) loading = (async () => {
+      const bar = $('.zkf-pb i', root); bar.style.width = '6%';
+      const { Game } = await import(ENGINE);
+      const g = new Game(ui);
+      await g.load((f) => { bar.style.width = Math.round(12 + f * 88) + '%'; });
+      g.sfx && g.sfx.setMuted(muted);
+      game = g;
+    })().catch((err) => { console.error('[luta]', err); loadingCard.hidden = true; errorCard.hidden = false; loading = null; });
+    await loading;
+    if (!game) return;
+    loadingCard.hidden = true;
+    place();
+    if (isOpen) game.start();
+  } else {
+    game.sfx && game.sfx.unlock(); game.reset(); game.start();
+  }
+}
+function close() {
+  isOpen = false; root.hidden = true;
+  game && game.stop();
+  try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+  try { screen.orientation.unlock(); } catch (e) {}
+}
+function showEnd(win, secs) {
+  result = { win, secs };
+  const n = window.__online();
+  const players = n ? `<b>${n.toLocaleString('pt-BR')} jogadores online</b>` : '<b>milhares de jogadores</b>';
+  $('.js-end-t', root).textContent = win ? 'VITÓRIA!' : 'DERROTA';
+  $('.js-end-t', root).className = 'zd js-end-t' + (win ? '' : ' lose');
+  $('.js-end-p', root).innerHTML = win
+    ? `Você venceu o Freeza em <b>${Math.round(secs)} segundos</b>. Isso foi só uma luta — na Rede Warriors você vive a história inteira de Dragon Ball com ${players}.`
+    : `O Freeza venceu dessa vez. Na Rede Warriors você treina, libera transformações e volta mais forte — com ${players}.`;
+  endCard.hidden = false;
+}
+$('.js-end-cta', root).addEventListener('click', () => dmzDiscordClick(result && result.win ? 'freeza-luta-venceu' : 'freeza-luta-perdeu'));
+$('.js-again', root).addEventListener('click', () => { endCard.hidden = true; result = null; game.sfx && game.sfx.unlock(); game.reset(); game.start(); });
+$('.js-close', root).addEventListener('click', close);
+$('.js-mute', root).addEventListener('click', () => {
+  muted = !muted; game && game.sfx && game.sfx.setMuted(muted);
+  $('.js-waves', root).style.display = muted ? 'none' : ''; $('.js-x', root).style.display = muted ? '' : 'none';
+});
+document.querySelectorAll('.js-fight').forEach((a) => {
+  a.addEventListener('click', open);
+  const warm = () => { import(ENGINE).catch(() => {}); };
+  a.addEventListener('pointerenter', warm, { once: true });
+  a.addEventListener('touchstart', warm, { once: true, passive: true });
+});
+root.addEventListener('pointerdown', () => { game && game.sfx && game.sfx.unlock(); }, true);
+// sem rolar a página do Wix enquanto luta
+root.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
+document.addEventListener('visibilitychange', () => { if (!game) return; if (document.hidden) game.stop(); else if (isOpen && !result) game.start(); });
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && isOpen) place(); });
+
+// PC: a tecla apertada acende o botão da tela; WASD mexe o analógico; Esc fecha
+const BTN = { j: 'punch', k: 'ki', l: 'special', ' ': 'dodge', shift: 'dodge', t: 'transform' };
+const MOVE = ['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'];
+const held = new Set(), knob = $('.zkf-knob', root);
+function keyVis(k, down) {
+  if (touch || !isOpen) return;
+  if (BTN[k]) btn(BTN[k]).classList.toggle('down', down);
+  if (MOVE.includes(k)) {
+    down ? held.add(k) : held.delete(k);
+    const x = (held.has('d') || held.has('arrowright') ? 1 : 0) - (held.has('a') || held.has('arrowleft') ? 1 : 0);
+    const y = (held.has('s') || held.has('arrowdown') ? 1 : 0) - (held.has('w') || held.has('arrowup') ? 1 : 0);
+    const l = Math.hypot(x, y) || 1; knob.style.transform = x || y ? `translate(${x / l * 40}px,${y / l * 40}px)` : '';
+  }
+}
+addEventListener('keydown', (e) => { if (!isOpen) return; game && game.sfx && game.sfx.unlock(); if (e.key === 'Escape') return close(); if (e.key === ' ') e.preventDefault(); keyVis(e.key.toLowerCase(), true); });
+addEventListener('keyup', (e) => keyVis(e.key.toLowerCase(), false));
+addEventListener('blur', () => { held.clear(); knob.style.transform = ''; root.querySelectorAll('.zkf-btn.down').forEach((b) => b.classList.remove('down')); });
+window.__luta = () => game;
+</script>
+</body>
+</html>
