@@ -669,8 +669,9 @@ async function open(e) {
   e && e.preventDefault();
   primeAudio();
   isOpen = true; root.hidden = false; endCard.hidden = true; result = null;
-  if (touch && root.requestFullscreen && document.fullscreenEnabled) {
-    try { root.requestFullscreen().then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (x) {} game && game.resize(); }).catch(() => {}); } catch (x) {}
+  // tela cheia no celular E no PC: o iframe do Wix tem só 980 px de largura e deixava bordas pretas no PC
+  if (root.requestFullscreen && document.fullscreenEnabled) {
+    try { root.requestFullscreen().then(() => { if (touch) { try { screen.orientation.lock('landscape').catch(() => {}); } catch (x) {} } game && game.resize(); }).catch(() => {}); } catch (x) {}
   }
   visIO.unobserve(probe); visIO.observe(probe);
   place();
@@ -726,7 +727,11 @@ root.addEventListener('pointerdown', () => { game && game.sfx && game.sfx.unlock
 // sem rolar a página do Wix enquanto luta
 root.addEventListener('wheel', (e) => e.preventDefault(), { passive: false });
 document.addEventListener('visibilitychange', () => { if (!game) return; if (document.hidden) game.stop(); else if (isOpen && !result) game.start(); });
-document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && isOpen) place(); });
+// no PC o Esc sai da tela cheia antes de chegar no keydown: sair da tela cheia = fechar a luta (igual ao Esc)
+document.addEventListener('fullscreenchange', () => {
+  if (document.fullscreenElement || !isOpen) return;
+  if (touch) place(); else close();
+});
 
 // PC: a tecla apertada acende o botão da tela; WASD mexe o analógico; Esc fecha
 const BTN = { j: 'punch', k: 'ki', l: 'special', ' ': 'dodge', shift: 'dodge', t: 'transform' };
